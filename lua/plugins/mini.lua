@@ -93,8 +93,6 @@ require('mini.surround').setup({
   silent = false,
 })
 
-require('mini.statusline').setup()
-
 require('mini.icons').setup()
 
 -- vim-easy-align (remap = true is required for <Plug> mappings)

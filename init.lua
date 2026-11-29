@@ -50,6 +50,7 @@ vim.pack.add({
   { src = 'https://github.com/nvim-tree/nvim-web-devicons' },
   { src = 'https://github.com/romgrk/barbar.nvim' },
   { src = 'https://github.com/lewis6991/gitsigns.nvim' },
+  { src = 'https://github.com/nvim-lualine/lualine.nvim' },
 
   -- telescope
   { src = 'https://github.com/neovim/nvim-lspconfig' },
