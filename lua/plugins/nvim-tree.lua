@@ -29,3 +29,6 @@ require("nvim-tree").setup({
     },
   },
 })
+
+-- mappings
+vim.keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>") -- open file explorer
