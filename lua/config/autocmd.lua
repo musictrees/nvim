@@ -1,3 +1,30 @@
+-- Create an autocmd group for executing files
+local run_my_code = vim.api.nvim_create_augroup("RunMyCode", { clear = true })
+
+local function code_runner(filetype, command)
+  vim.api.nvim_create_autocmd("FileType", {
+    group = run_my_code,
+    pattern = filetype,
+    callback = function(args)
+      local run_command = (":w<CR>:split term://%s %%<CR>:resize 10<CR>"):format(command)
+
+      vim.keymap.set("n", "<leader>R", run_command, {
+        buffer = args.buf,
+        desc = "Execute File",
+        silent = true,
+      })
+    end,
+  })
+end
+
+-- Define the commands for each filetype
+code_runner("javascript", "node")
+code_runner("cpp", "g++ % -o %:r && ./%:r")
+code_runner("c", "gcc % -o %:r && ./%:r")
+code_runner("lua", "lua")
+code_runner("python", "python3")
+code_runner("sh", "bash")
+
 -- terminal buffer without numbers
 vim.api.nvim_create_autocmd('TermOpen', {
   group = vim.api.nvim_create_augroup('custom-term-open', { clear = true }),
