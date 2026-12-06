@@ -1,5 +1,29 @@
+require('nvim-treesitter').install({
+  'lua',
+  'vim',
+  'vimdoc',
+  'query',
+  'javascript',
+  'typescript',
+  'tsx',
+  'c',
+  'cpp',
+  'rust'
+})
+
 require('nvim-treesitter').setup({
-  ensure_installed = { 'lua', 'vim', 'vimdoc', 'query', 'javascript', 'typescript', 'tsx', 'c', 'cpp', 'rust' },
+  ensure_installed = {
+    'lua',
+    'vim',
+    'vimdoc',
+    'query',
+    'javascript',
+    'typescript',
+    'tsx',
+    'c',
+    'cpp',
+    'rust'
+  },
 
   auto_install = true,
 

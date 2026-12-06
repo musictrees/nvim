@@ -25,21 +25,21 @@ require('mason-tool-installer').setup({
   },
 })
 
-require('nvim-treesitter').install({ 'lua', 'vim', 'vimdoc', 'javascript', 'typescript', 'tsx', 'c', 'cpp', })
+require('mason-lspconfig').setup()
 
-vim.api.nvim_create_autocmd('Filetype', {
+vim.api.nvim_create_autocmd('FileType', {
   callback = function() pcall(vim.treesitter.start) end,
 })
 
 ------- improving lsp behavior -------
 vim.diagnostic.config({ virtual_text = true, update_in_insert = false })
 vim.opt.signcolumn = 'yes'
--- this makes the update only happens on esc while keeping the letters on the left side always rendered
 
-local orig = vim.lsp.handlers['textdocument/publishdiagnostics']
+-- this makes the update only happens on esc while keeping the letters on the left side always rendered
+local orig = vim.lsp.handlers['textDocument/publishDiagnostics']
 local pending = {}
 
-vim.lsp.handlers['textdocument/publishdiagnostics'] = function(err, result, ctx, config)
+vim.lsp.handlers['textDocument/publishDiagnostics'] = function(err, result, ctx, config)
   if vim.fn.mode():sub(1, 1) == 'i' and result then
     pending[ctx.client_id .. ':' .. result.uri] = { err, result, ctx, config }
     return
@@ -47,11 +47,11 @@ vim.lsp.handlers['textdocument/publishdiagnostics'] = function(err, result, ctx,
   return orig(err, result, ctx, config)
 end
 
-vim.api.nvim_create_autocmd('insertleave', {
+vim.api.nvim_create_autocmd('InsertLeave', {
   callback = function()
     for key, args in pairs(pending) do
       pending[key] = nil
-      orig(unpack(args))
+      orig(args[1], args[2], args[3], args[4])
     end
   end,
 })
@@ -61,5 +61,3 @@ vim.lsp.config('*', {
   capabilities = require('blink.cmp').get_lsp_capabilities(),
 })
 
--- use default lsp configurations from nvim-lspconfig
-vim.lsp.enable({'rust_analyzer', 'clangd', 'vtsls', 'eslint','tailwindcss', 'cssls', 'html', 'jsonls', 'lua_ls'})
