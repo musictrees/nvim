@@ -18,6 +18,7 @@ local function code_runner(filetype, command)
 end
 
 -- Define the commands for each filetype
+code_runner("rust", "cargo run")
 code_runner("javascript", "node")
 code_runner("cpp", "g++ % -o %:r && ./%:r")
 code_runner("c", "gcc % -o %:r && ./%:r")
