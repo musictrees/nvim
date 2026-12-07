@@ -67,7 +67,9 @@ vim.opt.virtualedit = "block"
 vim.opt.inccommand = "split"
 
 -- no line wrap -> leader W to toggle
+-- breakindent makes linewraps respect identation
 vim.opt.wrap = false
+vim.opt.breakindent = true
 
 -- vertical ruler
 vim.opt.colorcolumn = "80"
