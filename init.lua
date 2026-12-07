@@ -86,6 +86,8 @@ vim.pack.add({
 
   -- themes
   { src= 'https://github.com/folke/tokyonight.nvim.git' },
+  { src= 'https://github.com/rebelot/kanagawa.nvim' },
+  { src= 'https://github.com/Mofiqul/vscode.nvim' },
 })
 
 require('config.autocmd')

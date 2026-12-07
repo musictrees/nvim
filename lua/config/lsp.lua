@@ -32,7 +32,12 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 
 ------- improving lsp behavior -------
-vim.diagnostic.config({ virtual_text = true, update_in_insert = false })
+vim.diagnostic.config({
+  virtual_text = true,
+  virtual_lines = false,
+  update_in_insert = false
+})
+
 vim.opt.signcolumn = 'yes'
 
 -- this makes the update only happens on esc while keeping the letters on the left side always rendered
